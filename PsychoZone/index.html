@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PsychoZone | Next-Gen Electronics & E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        ⚡ Mega Electronics Sale Live! Get up to 60% Instant Discount on Top Tech. Use Code: <strong>PSYCHO60</strong>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="header-container">
+            <!-- Brand Logo -->
+            <a href="#" class="logo">
+                <svg width="40" height="40" viewBox="0 0 100 100">
+                    <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="#1e1e2f" stroke="#00f2fe" stroke-width="5"/>
+                    <path d="M30 35 L70 35 L40 65 L70 65" fill="none" stroke="#4facfe" stroke-width="8" stroke-linecap="round"/>
+                    <circle cx="50" cy="50" r="6" fill="#00f2fe"/>
+                </svg>
+                <span>Psycho<span>Zone</span></span>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search smartphones, laptops, audio, accessories..." onkeyup="searchProducts()">
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <!-- Actions -->
+            <div class="nav-actions">
+                <a href="#cart" class="action-btn" onclick="toggleCart()">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Cart</span>
+                    <span id="cartCount" class="badge">0</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#home" class="nav-link active" onclick="switchPage('home')"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="#products" class="nav-link" onclick="switchPage('products')"><i class="fa-solid fa-store"></i> Products</a></li>
+                <li><a href="#about" class="nav-link" onclick="switchPage('about')"><i class="fa-solid fa-circle-info"></i> About</a></li>
+                <li><a href="#contact" class="nav-link" onclick="switchPage('contact')"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main>
+
+        <!-- PAGE 1: HOME PAGE -->
+        <section id="page-home" class="page-section active">
+            <!-- Hero Banner -->
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <span class="tagline">Flagship Experience</span>
+                    <h1>Experience The Next Gen Tech with <span>PsychoZone</span></h1>
+                    <p>Unbeatable deals on top-tier electronics, smartphones, laptops, and smart wearables with SuperFast Delivery across India.</p>
+                    <button class="btn-primary" onclick="switchPage('products')">Explore Catalog <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="features-bar">
+                <div class="feature-item">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <div>
+                        <h4>Express Delivery</h4>
+                        <p>Same day delivery in top metro cities</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div>
+                        <h4>100% Authentic</h4>
+                        <p>Directly sourced brand warranties</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <div>
+                        <h4>7 Days Return</h4>
+                        <p>Hassle-free replacement policy</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-headset"></i>
+                    <div>
+                        <h4>24/7 Tech Support</h4>
+                        <p>Dedicated customer service</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Categories -->
+            <h2 class="section-title">Shop By Categories</h2>
+            <div class="categories-grid">
+                <div class="cat-card" onclick="filterCategory('Mobiles')">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <h3>Smartphones</h3>
+                </div>
+                <div class="cat-card" onclick="filterCategory('Laptops')">
+                    <i class="fa-solid fa-laptop"></i>
+                    <h3>Laptops</h3>
+                </div>
+                <div class="cat-card" onclick="filterCategory('Audio')">
+                    <i class="fa-solid fa-headphones"></i>
+                    <h3>Audio & Sound</h3>
+                </div>
+                <div class="cat-card" onclick="filterCategory('Wearables')">
+                    <i class="fa-solid fa-stopwatch"></i>
+                    <h3>Wearables</h3>
+                </div>
+            </div>
+
+            <!-- Trending Highlights -->
+            <h2 class="section-title">Hot Trending Deals</h2>
+            <div class="product-grid" id="homeTrendingGrid">
+                <!-- Dynamically populated via script.js -->
+            </div>
+        </section>
+
+        <!-- PAGE 2: PRODUCTS PAGE -->
+        <section id="page-products" class="page-section">
+            <div class="products-header">
+                <h2>Explore Full Collection</h2>
+                <!-- Filter Buttons -->
+                <div class="category-filters">
+                    <button class="filter-btn active" onclick="filterCategory('All', this)">All Products</button>
+                    <button class="filter-btn" onclick="filterCategory('Mobiles', this)">Smartphones</button>
+                    <button class="filter-btn" onclick="filterCategory('Laptops', this)">Laptops</button>
+                    <button class="filter-btn" onclick="filterCategory('Audio', this)">Audio</button>
+                    <button class="filter-btn" onclick="filterCategory('Wearables', this)">Wearables</button>
+                </div>
+            </div>
+
+            <!-- Main Product Grid -->
+            <div class="product-grid" id="mainProductGrid">
+                <!-- Dynamically populated via script.js -->
+            </div>
+        </section>
+
+        <!-- PAGE 3: ABOUT PAGE -->
+        <section id="page-about" class="page-section">
+            <div class="about-container">
+                <div class="about-hero">
+                    <h2>Redefining Indian E-Commerce Standard</h2>
+                    <p>At <strong>PsychoZone</strong>, we believe cutting-edge technology should be accessible, affordable, and seamlessly delivered to every corner of India.</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <i class="fa-solid fa-rocket"></i>
+                        <h3>Our Mission</h3>
+                        <p>To provide tech enthusiasts with the latest electronics featuring transparent pricing, unmatched authenticity, and superfast customer satisfaction.</p>
+                    </div>
+                    <div class="about-card">
+                        <i class="fa-solid fa-eye"></i>
+                        <h3>Our Vision</h3>
+                        <p>To surpass traditional online shopping standards with faster checkout workflows, verified warranties, and community-driven tech support.</p>
+                    </div>
+                    <div class="about-card">
+                        <i class="fa-solid fa-award"></i>
+                        <h3>Quality Assured</h3>
+                        <p>Every gadget undergo strict multi-stage quality control tests before dispatching from modern fulfillment centers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: CONTACT PAGE -->
+        <section id="page-contact" class="page-section">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h2>Get in Touch</h2>
+                    <p>Have questions about orders, products, or service inquiries? Our dedicated Indian customer helpdesk is available 24/7.</p>
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Tech Park Road, Whitefield, Bengaluru, Karnataka 560066</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+91 1800-PSYCHO-ZONE (Toll Free)</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>support@psychozone.in</span>
+                    </div>
+                </div>
+
+                <div class="contact-form-card">
+                    <h3>Send Us A Message</h3>
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                        <div class="form-group">
+                            <label for="contactName">Full Name</label>
+                            <input type="text" id="contactName" required placeholder="e.g. Rahul Sharma">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address</label>
+                            <input type="email" id="contactEmail" required placeholder="e.g. rahul@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Your Message</label>
+                            <textarea id="contactMessage" rows="5" required placeholder="Describe your query..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Submit Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CART SIDEBAR MODAL -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3><i class="fa-solid fa-cart-shopping"></i> Shopping Cart</h3>
+                <span class="close-cart" onclick="toggleCart()">&times;</span>
+            </div>
+            <div id="cartItemsList" class="cart-items">
+                <!-- Cart items dynamically injected here -->
+            </div>
+            <div class="cart-footer">
+                <div class="total-price-box">
+                    <span>Total Amount:</span>
+                    <strong id="cartTotal">₹0</strong>
+                </div>
+                <button class="btn-primary checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <a href="#" class="logo light">
+                    <span>Psycho<span>Zone</span></span>
+                </a>
+                <p>India's ultimate high-tech shopping hub with next-level electronic deals.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home" onclick="switchPage('home')">Home</a></li>
+                    <li><a href="#products" onclick="switchPage('products')">Products Catalog</a></li>
+                    <li><a href="#about" onclick="switchPage('about')">About Us</a></li>
+                    <li><a href="#contact" onclick="switchPage('contact')">Contact Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#products" onclick="filterCategory('Mobiles')">Smartphones</a></li>
+                    <li><a href="#products" onclick="filterCategory('Laptops')">Gaming Laptops</a></li>
+                    <li><a href="#products" onclick="filterCategory('Audio')">Headphones & Sound</a></li>
+                    <li><a href="#products" onclick="filterCategory('Wearables')">Smartwatches</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Payment & Security</h4>
+                <p>100% Safe Payments with UPI, NetBanking, Credit/Debit Cards.</p>
+                <div class="payment-icons">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PsychoZone E-Commerce India Pvt Ltd. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
